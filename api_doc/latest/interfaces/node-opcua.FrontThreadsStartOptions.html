@@ -51,7 +51,7 @@ fronts by hash).</p>
 <div class="tsd-comment tsd-typography"><p>true: front k listens on the port of its options + k, as where there is no SO_REUSEPORT, so that a client chooses its front</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:80</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:85</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="servermodule"><span>server<wbr/>Module</span><a href="#servermodule" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">serverModule</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span></div>
@@ -75,21 +75,24 @@ onDeleteMonitoredItem hooks, which run where the monitored items are; it uses no
 <div class="tsd-comment tsd-typography"><p>how many session worker threads host the subscriptions of the sessions; 1 by default</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:78</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:83</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sessionworkerscript"><code class="tsd-tag">Optional</code><span>session<wbr/>Worker<wbr/>Script</span><a href="#sessionworkerscript" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sessionWorkerScript</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span></div>
-<div class="tsd-comment tsd-typography"><p>the session worker script, for a bundled deployment; this package's by default</p>
+<div class="tsd-comment tsd-typography"><p>the session worker script; the default is found as for <code>workerScript</code></p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:76</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:81</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="workerscript"><code class="tsd-tag">Optional</code><span>worker<wbr/>Script</span><a href="#workerscript" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">workerScript</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span></div>
-<div class="tsd-comment tsd-typography"><p>the front worker script, for a bundled deployment; this package's by default</p>
+<div class="tsd-comment tsd-typography"><p>the front worker script. By default this package's script, or, in an application bundled
+into one file, that file: the code of the worker is in it and starts by itself in a thread
+of the engine. Such an application runs its own start-up code in the main thread only
+(<code>isMainThread</code>), since each thread loads the file.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:74</li></ul></aside></section></section></details></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-server/dist/front_threads/front_thread_engine.d.ts:79</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
