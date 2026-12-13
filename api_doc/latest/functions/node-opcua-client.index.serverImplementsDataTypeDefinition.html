@@ -19,13 +19,27 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="serverimplementsdatatypedefinition"><span class="tsd-kind-call-signature">serverImplementsDataTypeDefinition</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">session</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua-client.index.IBasicSessionAsync2.html" class="tsd-signature-type tsd-kind-interface">IBasicSessionAsync2</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span><a href="#serverimplementsdatatypedefinition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Tells whether the DataTypeDefinition attributes (OPC UA 1.04) are enough to decode the
+structures of this server, or whether the 1.03 dictionaries must be read too.</p>
+<p>The decision is made per dictionary, from what the server really exposes, and the strategy
+then applies to the whole server. A single server can mix the four cases below, as CODESYS does:
+A. 1.03 dictionary and DataTypeDefinition       -&gt; 1.04 is enough
+B. non-deprecated 1.03 dictionary only           -&gt; 1.03 needed
+C. DataTypeDefinition only                       -&gt; 1.04 is enough
+D. dictionary marked Deprecated, yet no DataTypeDefinition -&gt; 1.03 needed
+A dictionary whose types cannot be followed to a concrete DataType says nothing about
+DataTypeDefinition: it counts only when it is marked Deprecated.
+Neither the ComplexTypes2017 profile nor the Deprecated flag of a dictionary can be trusted
+for this: CODESYS and ABB AC500 advertise the profile in case B, and CODESYS marks its DI
+dictionary as deprecated in case D.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">session</span>: <a href="../interfaces/node-opcua-client.index.IBasicSessionAsync2.html" class="tsd-signature-type tsd-kind-interface">IBasicSessionAsync2</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-client-dynamic-extension-object/dist/populate_data_type_manager.d.ts:3</li></ul></aside></div></li></ul></section></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-client-dynamic-extension-object/dist/populate_data_type_manager.d.ts:19</li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
