@@ -37,7 +37,8 @@
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#extractdatavalues" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>extract<wbr/>Data<wbr/>Values</span></a>
+<div class="tsd-index-list"><a href="#ensuremonotonic" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Monotonic</span></a>
+<a href="#extractdatavalues" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>extract<wbr/>Data<wbr/>Values</span></a>
 <a href="#findboundafter" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>After</span></a>
 <a href="#findboundbefore" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>Before</span></a>
 <a href="#push" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>push</span></a>
@@ -71,6 +72,24 @@
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ensuremonotonic"><span>ensure<wbr/>Monotonic</span><a href="#ensuremonotonic" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="ensuremonotonic-1"><span class="tsd-kind-call-signature">ensureMonotonic</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">newDataValue</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#ensuremonotonic-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>enforce the domain rule that source timestamps arrive in increasing order: a value
+that does not gets its picoseconds artificially incremented. Shared by the in-memory
+path and the history-store path, so the rule stays in the core, before the port.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">newDataValue</span>: <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-modeler.IVariableHistorian.html">IVariableHistorian</a>.<a href="../interfaces/node-opcua-modeler.IVariableHistorian.html#ensuremonotonic">ensureMonotonic</a></p>
+<ul>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:24</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="extractdatavalues"><span>extract<wbr/>Data<wbr/>Values</span><a href="#extractdatavalues" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
@@ -89,7 +108,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/node-opcua-modeler.IVariableHistorian.html">IVariableHistorian</a>.<a href="../interfaces/node-opcua-modeler.IVariableHistorian.html#extractdatavalues">extractDataValues</a></p>
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:20</li></ul></aside></div></li></ul></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:26</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="findboundafter"><span>find<wbr/>Bound<wbr/>After</span><a href="#findboundafter" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -106,7 +125,7 @@
 <h4 class="tsd-returns-title">Returns <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/node-opcua-modeler.IVariableHistorian.html">IVariableHistorian</a>.<a href="../interfaces/node-opcua-modeler.IVariableHistorian.html#findboundafter">findBoundAfter</a></p>
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:22</li></ul></aside></div></li></ul></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:28</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="findboundbefore"><span>find<wbr/>Bound<wbr/>Before</span><a href="#findboundbefore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -127,7 +146,7 @@ Bad_BoundNotSupported instead of being computed.</p>
 <h4 class="tsd-returns-title">Returns <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/node-opcua-modeler.IVariableHistorian.html">IVariableHistorian</a>.<a href="../interfaces/node-opcua-modeler.IVariableHistorian.html#findboundbefore">findBoundBefore</a></p>
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:21</li></ul></aside></div></li></ul></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:27</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="push"><span>push</span><a href="#push" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -145,7 +164,7 @@ directly write to the underlying database</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/node-opcua-modeler.IVariableHistorian.html">IVariableHistorian</a>.<a href="../interfaces/node-opcua-modeler.IVariableHistorian.html#push">push</a></p>
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:19</li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-address-space/dist/impl/historical_access/address_space_historical_data_node.d.ts:25</li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -165,7 +184,7 @@ directly write to the underlying database</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
 <div><a href="#node"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>node</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#extractdatavalues"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>extract<wbr/>Data<wbr/>Values</span></a><a href="#findboundafter"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>After</span></a><a href="#findboundbefore"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>Before</span></a><a href="#push"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>push</span></a></div></details></div></details></div>
+<div><a href="#ensuremonotonic"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Monotonic</span></a><a href="#extractdatavalues"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>extract<wbr/>Data<wbr/>Values</span></a><a href="#findboundafter"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>After</span></a><a href="#findboundbefore"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>Before</span></a><a href="#push"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>push</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://leanpub.com/node-opcuabyexample-edition2024" class="tsd-nav-link">Book</a><a href="https://github.com/node-opcua/node-opcua" class="tsd-nav-link">GitHub</a><a href="https://support.sterfive.com" class="tsd-nav-link">Support</a></nav>
 <nav class="tsd-navigation"><a href="../modules.html">NodeOPCUA API Documentation</a>
