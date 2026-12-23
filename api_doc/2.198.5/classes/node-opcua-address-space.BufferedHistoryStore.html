@@ -1,0 +1,328 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>BufferedHistoryStore | NodeOPCUA API Documentation</title><meta name="description" content="Documentation for NodeOPCUA API Documentation"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">NodeOPCUA API Documentation</a>
+<div id="tsd-toolbar-links"><a href="https://leanpub.com/node-opcuabyexample-edition2024">Book</a><a href="https://github.com/node-opcua/node-opcua">GitHub</a><a href="https://support.sterfive.com">Support</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/node-opcua-address-space.html">node-opcua-address-space</a></li>
+<li><a href="" aria-current="page">BufferedHistoryStore</a></li></ul>
+<h1>Class BufferedHistoryStore</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>A HistoryStore that buffers writes in memory and flushes them asynchronously to a
+backing store. Reads merge the backing store with the not-yet-flushed window (the
+window wins on duplicate (sourceTimestamp, picoseconds)).</p>
+<p>Typical use: put a database-backed adapter behind this decorator, so that a burst of
+value changes does not hit the database one row at a time:</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">store</span><span class="hl-1"> = </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">BufferedHistoryStore</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-2">store:</span><span class="hl-1"> </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">SqliteHistoryStore</span><span class="hl-1">({ </span><span class="hl-2">filename:</span><span class="hl-1"> </span><span class="hl-3">&quot;history.db&quot;</span><span class="hl-1"> }), </span><span class="hl-7">// any HistoryStore adapter</span><br/><span class="hl-1">    </span><span class="hl-2">maxBufferedValues:</span><span class="hl-1"> </span><span class="hl-8">1000</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-2">flushIntervalMs:</span><span class="hl-1"> </span><span class="hl-8">1000</span><br/><span class="hl-1">});</span><br/><span class="hl-6">installHistoryStore</span><span class="hl-1">(</span><span class="hl-2">addressSpace</span><span class="hl-1">, </span><span class="hl-2">store</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Note: the read window is bounded, but the pending queue is not — if the backing store
+stays down, pending values accumulate in memory. That backpressure policy is deliberate
+for now: losing history is worse than growing memory.</p>
+</div>
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see">See<a href="#see" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryStore</p>
+</div></div></section>
+<section class="tsd-panel">
+<h4>Implements</h4>
+<ul class="tsd-hierarchy">
+<li><a href="../interfaces/node-opcua-address-space.HistoryStore.html" class="tsd-signature-type tsd-kind-interface">HistoryStore</a></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L76">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:76</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#backingstore" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>backing<wbr/>Store</span></a>
+<a href="#pendingvaluecount" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>pending<wbr/>Value<wbr/>Count</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#dispose" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dispose</span></a>
+<a href="#findboundafter" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>After</span></a>
+<a href="#findboundbefore" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>Before</span></a>
+<a href="#flush" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>flush</span></a>
+<a href="#insert" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>insert</span></a>
+<a href="#insertbatch" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>insert<wbr/>Batch</span></a>
+<a href="#oldeststoredtimestamp" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>oldest<wbr/>Stored<wbr/>Timestamp</span></a>
+<a href="#queryraw" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>query<wbr/>Raw</span></a>
+<a href="#startofarchive" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Of<wbr/>Archive</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorbufferedhistorystore"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">BufferedHistoryStore</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua-address-space.BufferedHistoryStoreOptions.html" class="tsd-signature-type tsd-kind-interface">BufferedHistoryStoreOptions</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">BufferedHistoryStore</a><a href="#constructorbufferedhistorystore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/node-opcua-address-space.BufferedHistoryStoreOptions.html" class="tsd-signature-type tsd-kind-interface">BufferedHistoryStoreOptions</a></span>
+<div class="tsd-comment tsd-typography"><p>options of <a href="#" class="tsd-kind-class">BufferedHistoryStore</a></p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5 id="flushintervalms"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">flushIntervalMs</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>how often pending values are flushed to the backing store, in milliseconds.
+0 disables the timer: only explicit <code>flush()</code> and <code>dispose()</code> flush. Default 1000.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="maxbufferedvalues"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">maxBufferedValues</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>size of the per-variable in-memory read window (the latest values, served without
+touching the backing store). 0 means unbounded. Default 1000.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="maxpendingvalues"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">maxPendingValues</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>maximum number of unflushed values kept per variable. When the backing store stays
+down and the queue grows past this, the OLDEST pending values are dropped (and
+logged): under a flood, losing the oldest history beats growing memory without
+bound. 0 (the default) keeps everything.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="store"><span class="tsd-kind-property">store</span><span class="tsd-signature-symbol">: </span><a href="../interfaces/node-opcua-address-space.HistoryStore.html" class="tsd-signature-type tsd-kind-interface">HistoryStore</a></h5>
+<div class="tsd-comment tsd-typography"><p>the backing store pending values are flushed to</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">BufferedHistoryStore</a></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L89">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:89</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="backingstore"><span>backing<wbr/>Store</span><a href="#backingstore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="backingstorebackingstore"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">backingStore</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua-address-space.HistoryStore.html" class="tsd-signature-type tsd-kind-interface">HistoryStore</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>the backing store this decorator flushes to</p>
+</div>
+<h4 class="tsd-returns-title">Returns <a href="../interfaces/node-opcua-address-space.HistoryStore.html" class="tsd-signature-type tsd-kind-interface">HistoryStore</a></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L106">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:106</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pendingvaluecount"><span>pending<wbr/>Value<wbr/>Count</span><a href="#pendingvaluecount" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="pendingvaluecountpendingvaluecount"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">pendingValueCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>total number of values waiting for a flush across all variables</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L111">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:111</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="dispose"><span>dispose</span><a href="#dispose" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="dispose-1"><span class="tsd-kind-call-signature">dispose</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#dispose-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>stop the flush timer and flush everything pending. The backing store is NOT disposed:
+the decorator does not own it, the caller that created it does.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#dispose">dispose</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L305">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:305</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="findboundafter"><span>find<wbr/>Bound<wbr/>After</span><a href="#findboundafter" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="findboundafter-1"><span class="tsd-kind-call-signature">findBoundAfter</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><a href="#findboundafter-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>the earliest bound after <code>date</code>, looking at both the backing store and the window.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span></li>
+<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">Date</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-1">See<a href="#see-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryReader.findBoundAfter</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#findboundafter">findBoundAfter</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L221">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:221</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="findboundbefore"><span>find<wbr/>Bound<wbr/>Before</span><a href="#findboundbefore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="findboundbefore-1"><span class="tsd-kind-call-signature">findBoundBefore</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><a href="#findboundbefore-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>the latest bound before <code>date</code>, looking at both the backing store and the window.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span></li>
+<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">Date</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-2">See<a href="#see-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryReader.findBoundBefore</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#findboundbefore">findBoundBefore</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L198">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:198</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="flush"><span>flush</span><a href="#flush" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="flush-1"><span class="tsd-kind-call-signature">flush</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#flush-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>flush all pending values to the backing store, in batches when the backing
+store implements <code>insertBatch</code>.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L285">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:285</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="insert"><span>insert</span><a href="#insert" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="insert-1"><span class="tsd-kind-call-signature">insert</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#insert-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>buffers a value: appended to the variable's pending queue and read window.
+Returns immediately; the backing store is updated by the next flush.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-3">See<a href="#see-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryWriter.insert</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#insert">insert</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L124">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:124</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="insertbatch"><span>insert<wbr/>Batch</span><a href="#insertbatch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="insertbatch-1"><span class="tsd-kind-call-signature">insertBatch</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">values</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#insertbatch-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>store several values at once. Optional; the core falls back to <code>insert</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span>
+<div class="tsd-comment tsd-typography"><p>the variable the values belong to</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">values</span>: <a href="node-opcua.DataValue.html" class="tsd-signature-type tsd-kind-class">DataValue</a><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>the values to store, oldest first</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#insertbatch">insertBatch</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L152">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:152</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="oldeststoredtimestamp"><span>oldest<wbr/>Stored<wbr/>Timestamp</span><a href="#oldeststoredtimestamp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="oldeststoredtimestamp-1"><span class="tsd-kind-call-signature">oldestStoredTimestamp</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><a href="#oldeststoredtimestamp-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>the earliest stored timestamp across the backing store and every buffered window.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-4">See<a href="#see-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryReader.oldestStoredTimestamp</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#oldeststoredtimestamp">oldestStoredTimestamp</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L268">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:268</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryraw"><span>query<wbr/>Raw</span><a href="#queryraw" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="queryraw-1"><span class="tsd-kind-call-signature">queryRaw</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua-address-space.RawHistoryQuery.html" class="tsd-signature-type tsd-kind-interface">RawHistoryQuery</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">cursor</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/node-opcua-address-space.HistoryPage.html" class="tsd-signature-type tsd-kind-interface">HistoryPage</a><span class="tsd-signature-symbol">&gt;</span><a href="#queryraw-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>reads a page from the merged view of the backing store and the not-yet-flushed
+window, deduplicated by (sourceTimestamp, picoseconds), the window winning.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span></li>
+<li><span><span class="tsd-kind-parameter">query</span>: <a href="../interfaces/node-opcua-address-space.RawHistoryQuery.html" class="tsd-signature-type tsd-kind-interface">RawHistoryQuery</a></span></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cursor</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/node-opcua-address-space.HistoryPage.html" class="tsd-signature-type tsd-kind-interface">HistoryPage</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-5">See<a href="#see-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryReader.queryRaw</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#queryraw">queryRaw</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L163">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:163</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="startofarchive"><span>start<wbr/>Of<wbr/>Archive</span><a href="#startofarchive" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="startofarchive-1"><span class="tsd-kind-call-signature">startOfArchive</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">nodeId</span><span class="tsd-signature-symbol">:</span> <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><a href="#startofarchive-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>the earliest stored timestamp across the backing store and the window.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">nodeId</span>: <a href="node-opcua.NodeId.html" class="tsd-signature-type tsd-kind-class">NodeId</a></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-6">See<a href="#see-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>HistoryReader.startOfArchive</p>
+</div></div><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/node-opcua-address-space.HistoryStore.html">HistoryStore</a>.<a href="../interfaces/node-opcua-address-space.HistoryStore.html#startofarchive">startOfArchive</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/be09937e25ba760d72847dfe6155ef6b4dd7921e/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts#L244">work/node-opcua/node-opcua/packages/node-opcua-address-space/impl/historical_access/buffered_history_store.ts:244</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
+<div><a href="#backingstore"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>backing<wbr/>Store</span></a><a href="#pendingvaluecount"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>pending<wbr/>Value<wbr/>Count</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
+<div><a href="#dispose"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dispose</span></a><a href="#findboundafter"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>After</span></a><a href="#findboundbefore"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>Bound<wbr/>Before</span></a><a href="#flush"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>flush</span></a><a href="#insert"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>insert</span></a><a href="#insertbatch"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>insert<wbr/>Batch</span></a><a href="#oldeststoredtimestamp"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>oldest<wbr/>Stored<wbr/>Timestamp</span></a><a href="#queryraw"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>query<wbr/>Raw</span></a><a href="#startofarchive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Of<wbr/>Archive</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://leanpub.com/node-opcuabyexample-edition2024" class="tsd-nav-link">Book</a><a href="https://github.com/node-opcua/node-opcua" class="tsd-nav-link">GitHub</a><a href="https://support.sterfive.com" class="tsd-nav-link">Support</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">NodeOPCUA API Documentation</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
