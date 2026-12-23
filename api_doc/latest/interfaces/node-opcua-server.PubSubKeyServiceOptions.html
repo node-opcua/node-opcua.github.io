@@ -22,7 +22,7 @@
 </div></div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">PubSubKeyServiceOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#clock">clock</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#keystore">keyStore</a><span class="tsd-signature-symbol">?:</span> <a href="node-opcua-server.SecurityGroupKeyStore.html" class="tsd-signature-type tsd-kind-interface">SecurityGroupKeyStore</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#makekey">makeKey</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">securityPolicyUri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#onkeystaterejected">onKeyStateRejected</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">securityGroupId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">reason</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua.KeyRingStateRejection.html" class="tsd-signature-type tsd-kind-type-alias">KeyRingStateRejection</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#securitygroups">securityGroups</a><span class="tsd-signature-symbol">?:</span> <a href="node-opcua-server.SecurityGroupOptions.html" class="tsd-signature-type tsd-kind-interface">SecurityGroupOptions</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L91">packages/node-opcua-server/source/pubsub_key_service.ts:91</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L91">packages/node-opcua-server/source/pubsub_key_service.ts:91</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -45,7 +45,7 @@
 <div class="tsd-comment tsd-typography"><p>The clock, in milliseconds, that every key ring uses. Tests set it.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L95">packages/node-opcua-server/source/pubsub_key_service.ts:95</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L95">packages/node-opcua-server/source/pubsub_key_service.ts:95</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="keystore"><code class="tsd-tag">Optional</code><span>key<wbr/>Store</span><a href="#keystore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">keyStore</span><span class="tsd-signature-symbol">?:</span> <a href="node-opcua-server.SecurityGroupKeyStore.html" class="tsd-signature-type tsd-kind-interface">SecurityGroupKeyStore</a></div>
@@ -53,14 +53,14 @@
 A second call on the same address space can give the same store, or none. Another store throws.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L102">packages/node-opcua-server/source/pubsub_key_service.ts:102</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L102">packages/node-opcua-server/source/pubsub_key_service.ts:102</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="makekey"><code class="tsd-tag">Optional</code><span>make<wbr/>Key</span><a href="#makekey" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">makeKey</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">securityPolicyUri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Buffer</span></div>
 <div class="tsd-comment tsd-typography"><p>The source of a new key, for every key ring. Tests set it.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L97">packages/node-opcua-server/source/pubsub_key_service.ts:97</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L97">packages/node-opcua-server/source/pubsub_key_service.ts:97</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onkeystaterejected"><code class="tsd-tag">Optional</code><span>on<wbr/>Key<wbr/>State<wbr/>Rejected</span><a href="#onkeystaterejected" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">onKeyStateRejected</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">securityGroupId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">reason</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua.KeyRingStateRejection.html" class="tsd-signature-type tsd-kind-type-alias">KeyRingStateRejection</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></div>
@@ -68,14 +68,14 @@ A second call on the same address space can give the same store, or none. Anothe
 new keys. The first call of <a href="../functions/node-opcua-server.installPubSubKeyService.html" class="tsd-kind-function">installPubSubKeyService</a> on an address space sets this callback.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L107">packages/node-opcua-server/source/pubsub_key_service.ts:107</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L107">packages/node-opcua-server/source/pubsub_key_service.ts:107</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="securitygroups"><code class="tsd-tag">Optional</code><span>security<wbr/>Groups</span><a href="#securitygroups" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">securityGroups</span><span class="tsd-signature-symbol">?:</span> <a href="node-opcua-server.SecurityGroupOptions.html" class="tsd-signature-type tsd-kind-interface">SecurityGroupOptions</a><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>The SecurityGroups to make at once.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9789182cd9ea68bf4103f23be04c5fdb14e8750b/packages/node-opcua-server/source/pubsub_key_service.ts#L93">packages/node-opcua-server/source/pubsub_key_service.ts:93</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/3935b1a1021766b77cc62aef9ecbdf8e36ccd48b/packages/node-opcua-server/source/pubsub_key_service.ts#L93">packages/node-opcua-server/source/pubsub_key_service.ts:93</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
