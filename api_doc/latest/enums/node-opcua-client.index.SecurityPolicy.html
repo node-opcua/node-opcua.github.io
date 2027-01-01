@@ -38,6 +38,8 @@
 <a href="#ecc_nistp256" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256</span></a>
 <a href="#ecc_nistp256_aesgcm" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Aes<wbr/>Gcm</span></a>
 <a href="#ecc_nistp256_chachapoly" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span></a>
+<a href="#ecc_nistp384_aesgcm" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Aes<wbr/>Gcm</span></a>
+<a href="#ecc_nistp384_chachapoly" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span></a>
 <a href="#invalid" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Invalid</span></a>
 <a href="#none" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>None</span></a>
 <a href="#pubsub_aes128_ctr" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Pub<wbr/>Sub_<wbr/>Aes128_<wbr/>CTR</span></a>
@@ -108,7 +110,7 @@ Key-Wrap-algorithm and 128-Bit for  encryption algorithms.
 -&gt; CertificateSignatureAlgorithm - Sha1</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:126</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:144</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="basic192"><span>Basic192</span><a href="#basic192" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">Basic192</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#Basic192&quot;</span></div><aside class="tsd-sources">
@@ -142,7 +144,7 @@ Polices and use the certificate that is required for a given security endpoint.<
 </ul>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:127</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:145</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="basic256rsa15"><span>Basic256<wbr/>Rsa15</span><a href="#basic256rsa15" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">Basic256Rsa15</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#Basic256Rsa15&quot;</span></div><aside class="tsd-sources">
@@ -194,6 +196,34 @@ It is one of <a href="../variables/node-opcua-client.index.eccSecurityPolicies.h
 <ul>
 <li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:123</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ecc_nistp384_aesgcm"><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Aes<wbr/>Gcm</span><a href="#ecc_nistp384_aesgcm" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-enum-member">ECC_nistP384_AesGcm</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#ECC_nistP384_AesGcm&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>ECDSA with SHA-384 and ECDH on the curve nistP384, then AES-256-GCM for the chunks of the
+channel. The application certificate has a key on the curve nistP384.
+It is one of <a href="../variables/node-opcua-client.index.eccSecurityPolicies.html" class="tsd-kind-variable">eccSecurityPolicies</a>, which are Experimental: see <a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-unstable">
+<h4 class="tsd-anchor-link" id="unstable-2">Unstable<a href="#unstable-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>The shape of this symbol can change in any release: it is an Unstable API of
+<a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>. It is on when you use it, there is no switch and it logs no warning.</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:132</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ecc_nistp384_chachapoly"><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span><a href="#ecc_nistp384_chachapoly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-enum-member">ECC_nistP384_ChaChaPoly</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#ECC_nistP384_ChaChaPoly&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>ECC_nistP384_AesGcm with ChaCha20-Poly1305 (RFC 8439) in place of AES-256-GCM for the chunks
+of the channel and for the secret of a user token.
+It is one of <a href="../variables/node-opcua-client.index.eccSecurityPolicies.html" class="tsd-kind-variable">eccSecurityPolicies</a>, which are Experimental: see <a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-unstable">
+<h4 class="tsd-anchor-link" id="unstable-3">Unstable<a href="#unstable-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>The shape of this symbol can change in any release: it is an Unstable API of
+<a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>. It is on when you use it, there is no switch and it logs no warning.</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:141</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="invalid"><span>Invalid</span><a href="#invalid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">Invalid</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;invalid&quot;</span></div><aside class="tsd-sources">
 <ul>
@@ -207,12 +237,12 @@ It is one of <a href="../variables/node-opcua-client.index.eccSecurityPolicies.h
 <h3 class="tsd-anchor-link" id="pubsub_aes128_ctr"><span>Pub<wbr/>Sub_<wbr/>Aes128_<wbr/>CTR</span><a href="#pubsub_aes128_ctr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">PubSub_Aes128_CTR</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#PubSub_Aes128_CTR&quot;</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:124</li></ul></aside></section>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:142</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="pubsub_aes256_ctr"><span>Pub<wbr/>Sub_<wbr/>Aes256_<wbr/>CTR</span><a href="#pubsub_aes256_ctr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">PubSub_Aes256_CTR</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;http://opcfoundation.org/UA/SecurityPolicy#PubSub_Aes256_CTR&quot;</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:125</li></ul></aside></section></section></details></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-secure-channel/dist/source/security_policy.d.ts:143</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -232,7 +262,7 @@ It is one of <a href="../variables/node-opcua-client.index.eccSecurityPolicies.h
 <ul>
 <li><a href="#security-basic-128rsa15"><span>Security <wbr/>Basic 128<wbr/>Rsa15</span></a></li></ul><a href="#basic192"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic192</span></a><a href="#basic192rsa15"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic192<wbr/>Rsa15</span></a><a href="#basic256"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic256</span></a>
 <ul>
-<li><a href="#security-basic-256-sha256"><span>Security <wbr/>Basic 256 <wbr/>Sha256</span></a></li></ul><a href="#basic256rsa15"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic256<wbr/>Rsa15</span></a><a href="#basic256sha256"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic256<wbr/>Sha256</span></a><a href="#ecc_nistp256"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256</span></a><a href="#ecc_nistp256_aesgcm"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Aes<wbr/>Gcm</span></a><a href="#ecc_nistp256_chachapoly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span></a><a href="#invalid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Invalid</span></a><a href="#none"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>None</span></a><a href="#pubsub_aes128_ctr"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Pub<wbr/>Sub_<wbr/>Aes128_<wbr/>CTR</span></a><a href="#pubsub_aes256_ctr"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Pub<wbr/>Sub_<wbr/>Aes256_<wbr/>CTR</span></a></div></details></div></details></div>
+<li><a href="#security-basic-256-sha256"><span>Security <wbr/>Basic 256 <wbr/>Sha256</span></a></li></ul><a href="#basic256rsa15"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic256<wbr/>Rsa15</span></a><a href="#basic256sha256"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Basic256<wbr/>Sha256</span></a><a href="#ecc_nistp256"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256</span></a><a href="#ecc_nistp256_aesgcm"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Aes<wbr/>Gcm</span></a><a href="#ecc_nistp256_chachapoly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P256_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span></a><a href="#ecc_nistp384_aesgcm"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Aes<wbr/>Gcm</span></a><a href="#ecc_nistp384_chachapoly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>ECC_<wbr/>nist<wbr/>P384_<wbr/>Cha<wbr/>Cha<wbr/>Poly</span></a><a href="#invalid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Invalid</span></a><a href="#none"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>None</span></a><a href="#pubsub_aes128_ctr"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Pub<wbr/>Sub_<wbr/>Aes128_<wbr/>CTR</span></a><a href="#pubsub_aes256_ctr"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Enumeration Member"><use href="../assets/icons.svg#icon-16"></use></svg><span>Pub<wbr/>Sub_<wbr/>Aes256_<wbr/>CTR</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://leanpub.com/node-opcuabyexample-edition2024" class="tsd-nav-link">Book</a><a href="https://github.com/node-opcua/node-opcua" class="tsd-nav-link">GitHub</a><a href="https://support.sterfive.com" class="tsd-nav-link">Support</a></nav>
 <nav class="tsd-navigation"><a href="../modules.html">NodeOPCUA API Documentation</a>

@@ -14,13 +14,16 @@
 <li><a href="" aria-current="page">EccPolicies</a></li></ul>
 <h1>Variable EccPolicies<code class="tsd-tag">Const</code></h1></div>
 <div class="tsd-signature"><span class="tsd-kind-variable">EccPolicies</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua.EccPolicyDefinitions.html" class="tsd-signature-type tsd-kind-interface">EccPolicyDefinitions</a></div>
-<div class="tsd-comment tsd-typography"><p>The three SecurityPolicies for a key on the curve P-256. They are defined when this package is
-loaded:</p>
+<div class="tsd-comment tsd-typography"><p>The SecurityPolicies for a key on the curve P-256 or P-384. They are defined when this package
+is loaded:</p>
 <ul>
 <li><code>nistP256</code>: ECC_nistP256, AES-128-CBC and HMAC-SHA256;</li>
 <li><code>nistP256AesGcm</code>: ECC_nistP256_AesGcm, AES-128-GCM;</li>
-<li><code>nistP256ChaChaPoly</code>: ECC_nistP256_ChaChaPoly, ChaCha20-Poly1305.</li>
+<li><code>nistP256ChaChaPoly</code>: ECC_nistP256_ChaChaPoly, ChaCha20-Poly1305;</li>
+<li><code>nistP384AesGcm</code>: ECC_nistP384_AesGcm, AES-256-GCM;</li>
+<li><code>nistP384ChaChaPoly</code>: ECC_nistP384_ChaChaPoly, ChaCha20-Poly1305.</li>
 </ul>
+<p>A policy takes an application certificate on its own curve.</p>
 <p>Give one of them, or its value of the SecurityPolicy enum, in <code>securityPolicies</code> of a server or
 <code>securityPolicy</code> of a client. A SecureChannel with one of these policies is Experimental: see
 <code>eccSecurityPolicies</code> and <a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>.</p>
@@ -31,7 +34,7 @@ loaded:</p>
 <a href="http://EXPERIMENTAL.md">EXPERIMENTAL.md</a>. It is on when you use it, there is no switch and it logs no warning.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-security-ecc/dist/index.d.ts:26</li></ul></aside></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-security-ecc/dist/index.d.ts:30</li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
