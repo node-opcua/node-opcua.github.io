@@ -18,6 +18,17 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="readfile"><span class="tsd-kind-call-signature">readFile</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">clientFile</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/node-opcua-file-transfer.IClientFile.html" class="tsd-signature-type tsd-kind-interface">IClientFile</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">chunkSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><a href="#readfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Read the content of a file, from the start.</p>
+<ul>
+<li>The server can send less than asked: the read continues until all the bytes of Size are there.</li>
+<li>An empty ByteString is the end of the file. When it comes before the bytes of Size, the function
+throws: the file got shorter during the read, or its Size is wrong, and the content is not complete.</li>
+<li>A Size of 0 can also be a Size that the server does not know: the read continues to the end of the file,
+and throws after 100 000 000 bytes.</li>
+<li>When the file gets longer during the read, the function can return only the first bytes, and does not throw.</li>
+<li>A Size that is always too small cannot be detected: the function returns as many bytes as Size gives.</li>
+</ul>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -25,7 +36,7 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">chunkSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">}</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/9ff3a7448d306c0589f2316b710c293c71a00999/packages/node-opcua-file-transfer/source/client/read_file.ts#L6">node-opcua-file-transfer/source/client/read_file.ts:6</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/node-opcua/node-opcua/blob/90216d89d27f2c64bd3a79bb3e07d3aeeb049956/packages/node-opcua-file-transfer/source/client/read_file.ts#L57">node-opcua-file-transfer/source/client/read_file.ts:57</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

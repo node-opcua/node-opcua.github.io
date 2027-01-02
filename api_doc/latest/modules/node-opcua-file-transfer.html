@@ -75,9 +75,36 @@ resources in the same way, use <code>session.registerSessionShutdownTask(task)</
 <h3 id="operations" class="tsd-anchor-link">operations<a href="#operations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <h4 id="clientfilesize-promise-get-file-size" class="tsd-anchor-link">ClientFile#size(): Promise<UInt64> :  get file size<a href="#clientfilesize-promise-get-file-size" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <p>You can read the size of the file at any time.</p>
-<pre><code class="javascript"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">clientFile</span><span class="hl-1"> = </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">ClientFile</span><span class="hl-1">(</span><span class="hl-2">session</span><span class="hl-1">, </span><span class="hl-2">fileNodeId</span><span class="hl-1">);</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">size</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-2">clientFile</span><span class="hl-1">.</span><span class="hl-6">size</span><span class="hl-1">();</span><br/><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-3">&quot;the current file size is : &quot;</span><span class="hl-1">,</span><span class="hl-2">size</span><span class="hl-1">,</span><span class="hl-3">&quot; bytes)</span><span class="hl-12">;</span>
+<pre><code class="javascript"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">clientFile</span><span class="hl-1"> = </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">ClientFile</span><span class="hl-1">(</span><span class="hl-2">session</span><span class="hl-1">, </span><span class="hl-2">fileNodeId</span><span class="hl-1">);</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">size</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-2">clientFile</span><span class="hl-1">.</span><span class="hl-6">size</span><span class="hl-1">();</span><br/><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-3">&quot;the current file size is : &quot;</span><span class="hl-1">,</span><span class="hl-2">size</span><span class="hl-1">,</span><span class="hl-3">&quot; bytes&quot;</span><span class="hl-1">);</span>
 </code><button type="button">Copy</button></pre>
 
+<p><code>size()</code> and <code>openCount()</code> throw an error with the status code when the status is not Good, or when there
+is no value.</p>
+<h4 id="readopcuafileclientfile-promise-read-a-complete-file" class="tsd-anchor-link">readOPCUAFile(clientFile): Promise<Buffer> : read a complete file<a href="#readopcuafileclientfile-promise-read-a-complete-file" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<p><code>readOPCUAFile</code> opens the file, reads it and closes it.</p>
+<pre><code class="javascript"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">ClientFile</span><span class="hl-1">, </span><span class="hl-2">readOPCUAFile</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;node-opcua-file-transfer&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">content</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">readOPCUAFile</span><span class="hl-1">(</span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">ClientFile</span><span class="hl-1">(</span><span class="hl-2">session</span><span class="hl-1">, </span><span class="hl-2">fileNodeId</span><span class="hl-1">));</span>
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li>it throws when the file ends before the number of bytes that <code>Size</code> gives, for example because the file got
+shorter during the read. Read the file again. If the server always gives a <code>Size</code> that is too large, use <code>open</code>,
+<code>read</code> and <code>close</code>: an empty Buffer is the end of the file.</li>
+<li>if <code>Size</code> is 0, it reads to the end of the file, because some servers give 0 for a size that they do not know.
+It throws after 100 000 000 bytes.</li>
+<li>if the file gets longer during the read, it can return only the first bytes.</li>
+</ul>
+<h4 id="writeopcuafileclientfile-filepath-chunksize--promise--replace-the-content-of-a-file" class="tsd-anchor-link">writeOPCUAFile(clientFile, filePath, { chunkSize }): Promise<void> : replace the content of a file<a href="#writeopcuafileclientfile-filepath-chunksize--promise--replace-the-content-of-a-file" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<p><code>writeOPCUAFile</code> opens the file, replaces its content with the content of a local file and closes it.</p>
+<pre><code class="javascript"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">ClientFile</span><span class="hl-1">, </span><span class="hl-2">writeOPCUAFile</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;node-opcua-file-transfer&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">writeOPCUAFile</span><span class="hl-1">(</span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-6">ClientFile</span><span class="hl-1">(</span><span class="hl-2">session</span><span class="hl-1">, </span><span class="hl-2">fileNodeId</span><span class="hl-1">), </span><span class="hl-3">&quot;./firmware.bin&quot;</span><span class="hl-1">, {});</span>
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li>without a <code>chunkSize</code>, or with 0, the chunk size comes from the limits of the server and of the connection.</li>
+<li>it throws before it opens the file when the <code>chunkSize</code> or the local file cannot be used: the file on the server
+does not change.</li>
+<li>it throws when the local file gets shorter during the write, because the copy is not complete.</li>
+<li>if it throws later, the content on the server can be empty or not complete. Write the file again.</li>
+</ul>
 <h4 id="clientfileopenmode-openfilemode-open-a-file" class="tsd-anchor-link">ClientFile#open(mode: OpenFileMode) : open a file<a href="#clientfileopenmode-openfilemode-open-a-file" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <pre><code class="javascript"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">mode</span><span class="hl-1"> = </span><span class="hl-2">OpenFileMode</span><span class="hl-1">.</span><span class="hl-2">ReadWriteAppend</span><span class="hl-1">;</span><br/><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-2">clientFile</span><span class="hl-1">.</span><span class="hl-6">open</span><span class="hl-1">(</span><span class="hl-2">mode</span><span class="hl-1">);</span>
 </code><button type="button">Copy</button></pre>
@@ -276,6 +303,8 @@ UInt64 values are currently stored into an array of 2 32bits numbers : [ High,Lo
 <li>
 <ul>
 <li><a href="#clientfilesize-promise-get-file-size"><span>Client<wbr/>File#size(): <wbr/>Promise :  get file size</span></a></li>
+<li><a href="#readopcuafileclientfile-promise-read-a-complete-file"><span>read<wbr/>OPCUA<wbr/>File(client<wbr/>File): <wbr/>Promise : read a complete file</span></a></li>
+<li><a href="#writeopcuafileclientfile-filepath-chunksize--promise--replace-the-content-of-a-file"><span>write<wbr/>OPCUA<wbr/>File(client<wbr/>File, file<wbr/>Path, { chunk<wbr/>Size }): <wbr/>Promise : replace the content of a file</span></a></li>
 <li><a href="#clientfileopenmode-openfilemode-open-a-file"><span>Client<wbr/>File#open(mode: <wbr/>Open<wbr/>File<wbr/>Mode) : open a file</span></a></li>
 <li><a href="#openfilemode-enumeration"><span>Open<wbr/>File<wbr/>Mode enumeration</span></a></li>
 <li><a href="#clientfileclose-close-a-file"><span>Client<wbr/>File#close() : close a file</span></a></li>

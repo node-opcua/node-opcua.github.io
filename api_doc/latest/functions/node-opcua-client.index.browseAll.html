@@ -19,6 +19,20 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="browseall"><span class="tsd-kind-call-signature">browseAll</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">session</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua-client.index.ISessionForBrowseAll.html" class="tsd-signature-type tsd-kind-type-alias">ISessionForBrowseAll</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">nodeToBrowse</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua-client.index.BrowseDescriptionLike.html" class="tsd-signature-type tsd-kind-type-alias">BrowseDescriptionLike</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../classes/node-opcua-client.index.BrowseResult.html" class="tsd-signature-type tsd-kind-class">BrowseResult</a><span class="tsd-signature-symbol">&gt;</span><a href="#browseall" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Browses one or several nodes and follows the continuation points until every reference is received.</p>
+<p>The nodes are sent in batches that respect the limits of the server (<code>MaxNodesPerBrowse</code> and
+<code>MaxBrowseContinuationPoints</code>).</p>
+<p>There is one result per node, in the order of the nodes:</p>
+<ul>
+<li><code>statusCode</code> is the first Bad status that the server gave on any page of this node. If no page is Bad, it is
+the first Uncertain one, for instance <code>UncertainNotAllNodesAvailable</code>. If not, it is the status of the first page.</li>
+<li><code>references</code> holds all the references received. <strong>The list is complete only when <code>statusCode</code> is Good</strong>: with a
+Bad status, it can hold the references of the pages received before the failure.</li>
+<li><code>continuationPoint</code> is always empty.</li>
+</ul>
+<p>A node that the server refuses does not change the results of the other nodes. An error of the request itself,
+for instance a lost connection, is thrown.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -26,10 +40,12 @@
 <li><span><span class="tsd-kind-parameter">nodeToBrowse</span>: <a href="../types/node-opcua-client.index.BrowseDescriptionLike.html" class="tsd-signature-type tsd-kind-type-alias">BrowseDescriptionLike</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../classes/node-opcua-client.index.BrowseResult.html" class="tsd-signature-type tsd-kind-class">BrowseResult</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-pseudo-session/dist/browse_all.d.ts:4</li></ul></aside></div></li>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-pseudo-session/dist/browse_all.d.ts:21</li></ul></aside></div></li>
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="browseall-1"><span class="tsd-kind-call-signature">browseAll</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">session</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua-client.index.ISessionForBrowseAll.html" class="tsd-signature-type tsd-kind-type-alias">ISessionForBrowseAll</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">nodesToBrowse</span><span class="tsd-signature-symbol">:</span> <a href="../types/node-opcua-client.index.BrowseDescriptionLike.html" class="tsd-signature-type tsd-kind-type-alias">BrowseDescriptionLike</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../classes/node-opcua-client.index.BrowseResult.html" class="tsd-signature-type tsd-kind-class">BrowseResult</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><a href="#browseall-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Same contract, with one result per node in the order of the nodes.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -37,7 +53,7 @@
 <li><span><span class="tsd-kind-parameter">nodesToBrowse</span>: <a href="../types/node-opcua-client.index.BrowseDescriptionLike.html" class="tsd-signature-type tsd-kind-type-alias">BrowseDescriptionLike</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../classes/node-opcua-client.index.BrowseResult.html" class="tsd-signature-type tsd-kind-class">BrowseResult</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-pseudo-session/dist/browse_all.d.ts:5</li></ul></aside></div></li></ul></section></div>
+<li>Defined in work/node-opcua/node-opcua/packages/node-opcua-pseudo-session/dist/browse_all.d.ts:23</li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
